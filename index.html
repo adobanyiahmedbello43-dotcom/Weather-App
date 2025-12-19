@@ -12,154 +12,217 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
             padding: 20px;
-            gap: 30px;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .credits {
-            background: rgba(255, 255, 255, 0.95);
+            background: white;
             border-radius: 20px;
-            padding: 30px 40px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-            max-width: 800px;
-            width: 100%;
+            padding: 30px;
+            margin-bottom: 30px;
             text-align: center;
-            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
         .credits h2 {
-            color: #667eea;
+            color: #2c3e50;
             font-size: 2em;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        .by-text {
-            color: #666;
-            font-size: 1.2em;
             margin-bottom: 20px;
-            font-weight: 600;
         }
 
-        .team-members {
+        .team-names {
+            background: transparent;
+            padding: 0;
+            border-radius: 10px;
             margin: 20px 0;
-            padding: 20px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
-            border-radius: 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
         }
 
-        .team-members p {
+        .team-names.show {
+            max-height: 1000px;
+            padding: 20px 0;
+        }
+
+        .team-names p {
+            margin: 0;
             color: #333;
-            margin: 10px 0;
-            font-size: 0.95em;
-            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 0.85em;
+            font-weight: 500;
         }
 
-        .department {
-            color: #764ba2;
-            font-size: 1.1em;
-            margin-top: 20px;
-            font-weight: 600;
-            line-height: 1.6;
+        .team-names.show p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-names p:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+            border-left-color: #2980b9;
+        }
+
+        .team-names.show p:nth-child(1) { transition-delay: 0.1s; }
+        .team-names.show p:nth-child(2) { transition-delay: 0.15s; }
+        .team-names.show p:nth-child(3) { transition-delay: 0.2s; }
+        .team-names.show p:nth-child(4) { transition-delay: 0.25s; }
+        .team-names.show p:nth-child(5) { transition-delay: 0.3s; }
+        .team-names.show p:nth-child(6) { transition-delay: 0.35s; }
+        .team-names.show p:nth-child(7) { transition-delay: 0.4s; }
+        .team-names.show p:nth-child(8) { transition-delay: 0.45s; }
+        .team-names.show p:nth-child(9) { transition-delay: 0.5s; }
+        .team-names.show p:nth-child(10) { transition-delay: 0.55s; }
+
+        .meet-team-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .meet-team-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 30px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
-            width: 100%;
-            backdrop-filter: blur(10px);
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
         h1 {
             text-align: center;
             color: #333;
             margin-bottom: 30px;
-            font-size: 2.5em;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            font-size: 16px;
+            min-width: 200px;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
         .city-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 10px;
-            margin-bottom: 30px;
+            margin: 20px 0;
         }
 
         .city-btn {
             padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
             color: white;
             border: none;
-            border-radius: 15px;
-            font-size: 14px;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 600;
+            font-weight: bold;
+            transition: all 0.3s ease;
         }
 
         .city-btn:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .city-btn:active {
-            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
         }
 
         .weather-info {
             display: none;
-            animation: fadeIn 0.5s;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            margin-top: 20px;
         }
 
         .location {
             text-align: center;
             font-size: 2em;
             color: #333;
-            margin-bottom: 10px;
-            font-weight: 600;
+            margin: 20px 0;
+            font-weight: bold;
         }
 
         .temp {
             text-align: center;
-            font-size: 5em;
-            color: #667eea;
-            font-weight: 300;
+            font-size: 4em;
+            color: #2c3e50;
             margin: 20px 0;
+            font-weight: bold;
         }
 
         .description {
             text-align: center;
             font-size: 1.5em;
             color: #666;
-            margin-bottom: 30px;
-            text-transform: capitalize;
+            margin-bottom: 20px;
         }
 
         .details {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
         }
 
         .detail-item {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background: #f5f5f5;
             padding: 20px;
-            border-radius: 15px;
+            border-radius: 10px;
             text-align: center;
         }
 
@@ -172,43 +235,23 @@
         .detail-value {
             color: #333;
             font-size: 1.5em;
-            font-weight: 600;
+            font-weight: bold;
         }
 
         .loading {
             display: none;
             text-align: center;
-            color: #667eea;
-            font-size: 1.2em;
-            margin: 20px 0;
-        }
-
-        .weather-icon {
-            text-align: center;
-            font-size: 5em;
-            margin: 20px 0;
-        }
-
-        .info-note {
-            background: #e3f2fd;
-            color: #1976d2;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 0.9em;
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin: 40px 0;
+            font-weight: bold;
         }
 
         .back-btn {
-            margin-top: 20px;
-            padding: 12px 30px;
-            background: #888;
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 14px;
             width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #888;
         }
 
         .back-btn:hover {
@@ -217,199 +260,212 @@
     </style>
 </head>
 <body>
-    <div class="credits">
-        <h2>WEATHER APP</h2>
-        <p class="by-text">BY</p>
-        <div class="team-members">
-            <p>BITRUS SHUNOM CHINONSO - 24L1CS1104</p>
-            <p>ABDULAZEEZ HADIZA OYIZA - 24L1CS1130</p>
-            <p>ATEIZA MICHAEL BELLO - 24L1CS1136</p>
-            <p>BELLO AHMAD ADOBANYI - 24L1CS1145</p>
-            <p>USMAN GOODLUCK ONU-MA - 24L1CS1177</p>
-            <p>ABDULHAMID AYUBA OMEIZA - 24L1CS1202</p>
-            <p>ADEIKA EMMANUEL AMOTO - 24L1CS1216</p>
-            <p>MOHAMMED HUSSEINA OMAYOZA - 24L1CS1224</p>
-            <p>NUHU HAMZA ADAVIZE - 24L1CS1243</p>
-            <p>USMAN MUHAMMED JAMIU ONORUOYIZA - 24L1CS1245</p>
-        </div>
-        <p class="department">Department of Computer Science,<br>Faculty of Computing and Informatics</p>
-    </div>
-
-    <div class="container">
-        <h1>🌤 Weather Now</h1>
-        
-        <div class="info-note">
-            ✨ Click any city below to see its weather
-        </div>
-
-        <div id="citySelection">
-            <div class="city-grid">
-                <button class="city-btn" id="btnLagos">🇳🇬 Lagos</button>
-                <button class="city-btn" id="btnAbuja">🇳🇬 Abuja</button>
-                <button class="city-btn" id="btnLondon">🇬🇧 London</button>
-                <button class="city-btn" id="btnNewYork">🇺🇸 New York</button>
-                <button class="city-btn" id="btnTokyo">🇯🇵 Tokyo</button>
-                <button class="city-btn" id="btnParis">🇫🇷 Paris</button>
-                <button class="city-btn" id="btnDubai">🇦🇪 Dubai</button>
-                <button class="city-btn" id="btnSydney">🇦🇺 Sydney</button>
-                <button class="city-btn" id="btnCairo">🇪🇬 Cairo</button>
-                <button class="city-btn" id="btnMumbai">🇮🇳 Mumbai</button>
-            </div>
-        </div>
-
-        <div class="loading" id="loading">Loading weather data...</div>
-
-        <div class="weather-info" id="weatherInfo">
-            <div class="location" id="location"></div>
-            <div class="weather-icon" id="weatherIcon"></div>
-            <div class="temp" id="temp"></div>
-            <div class="description" id="description"></div>
+    <div class="wrapper">
+        <div class="credits">
+            <h2>⛅ WEATHER APP</h2>
+            <p style="font-size: 1.2em; color: #666; margin: 10px 0;">BY</p>
             
-            <div class="details">
-                <div class="detail-item">
-                    <div class="detail-label">Feels Like</div>
-                    <div class="detail-value" id="feelsLike"></div>
-                </div>
-                <div class="detail-item">
-                    <div class="detail-label">Humidity</div>
-                    <div class="detail-value" id="humidity"></div>
-                </div>
-                <div class="detail-item">
-                    <div class="detail-label">Wind Speed</div>
-                    <div class="detail-value" id="windSpeed"></div>
-                </div>
-                <div class="detail-item">
-                    <div class="detail-label">Conditions</div>
-                    <div class="detail-value" id="conditions"></div>
-                </div>
+            <button class="meet-team-btn" id="meetTeamBtn" onclick="toggleTeam()">
+                👥 Meet the Team
+            </button>
+            
+            <div class="team-names" id="teamNames">
+                <p>BITRUS SHUNOM CHINONSO - 24L1CS1104</p>
+                <p>ABDULAZEEZ HADIZA OYIZA - 24L1CS1130</p>
+                <p>ATEIZA MICHAEL BELLO - 24L1CS1136</p>
+                <p>BELLO AHMAD ADOBANYI - 24L1CS1145</p>
+                <p>USMAN GOODLUCK ONU-MA - 24L1CS1177</p>
+                <p>ABDULHAMID AYUBA OMEIZA - 24L1CS1202</p>
+                <p>ADEIKA EMMANUEL AMOTO - 24L1CS1216</p>
+                <p>MOHAMMED HUSSEINA OMAYOZA - 24L1CS1224</p>
+                <p>NUHU HAMZA ADAVIZE - 24L1CS1243</p>
+                <p>USMAN MUHAMMED JAMIU ONORUOYIZA - 24L1CS1245</p>
             </div>
             
-            <button class="back-btn" id="backBtn">← Back to Cities</button>
+            <p style="font-size: 1.1em; color: #2c3e50; font-weight: bold; margin-top: 15px;">Department of Computer Science<br>Faculty of Computing and Informatics</p>
+        </div>
+
+        <div class="container">
+            <h1>🌤 Weather Now</h1>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search any city..." />
+                <button onclick="searchWeather()">🔍 Search</button>
+                <button onclick="getMyLocation()">📍 My Location</button>
+            </div>
+
+            <div id="citySelection">
+                <h3 style="text-align: center; margin: 20px 0;">Quick Access Cities</h3>
+                <div class="city-grid">
+                    <button class="city-btn" onclick="showWeather('Lagos')">🇳🇬 Lagos</button>
+                    <button class="city-btn" onclick="showWeather('Abuja')">🇳🇬 Abuja</button>
+                    <button class="city-btn" onclick="showWeather('Kogi')">🇳🇬 Kogi</button>
+                    <button class="city-btn" onclick="showWeather('London')">🇬🇧 London</button>
+                    <button class="city-btn" onclick="showWeather('New York')">🇺🇸 New York</button>
+                    <button class="city-btn" onclick="showWeather('Tokyo')">🇯🇵 Tokyo</button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">Loading weather data...</div>
+
+            <div class="weather-info" id="weatherInfo">
+                <div class="location" id="location"></div>
+                <div style="text-align: center; font-size: 5em;" id="weatherIcon"></div>
+                <div class="temp" id="temp"></div>
+                <div class="description" id="description"></div>
+                
+                <div class="details">
+                    <div class="detail-item">
+                        <div class="detail-label">Feels Like</div>
+                        <div class="detail-value" id="feelsLike">--</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Humidity</div>
+                        <div class="detail-value" id="humidity">--</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Wind Speed</div>
+                        <div class="detail-value" id="windSpeed">--</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Conditions</div>
+                        <div class="detail-value" id="conditions">--</div>
+                    </div>
+                </div>
+
+                <button class="back-btn" onclick="goBack()">← Back to Search</button>
+            </div>
         </div>
     </div>
 
     <script>
-        var cities = {
-            'Lagos': { lat: 6.5244, lon: 3.3792, country: 'Nigeria' },
-            'Abuja': { lat: 9.0765, lon: 7.3986, country: 'Nigeria' },
-            'London': { lat: 51.5074, lon: -0.1278, country: 'United Kingdom' },
-            'NewYork': { lat: 40.7128, lon: -74.0060, country: 'USA' },
-            'Tokyo': { lat: 35.6762, lon: 139.6503, country: 'Japan' },
-            'Paris': { lat: 48.8566, lon: 2.3522, country: 'France' },
-            'Dubai': { lat: 25.2048, lon: 55.2708, country: 'UAE' },
-            'Sydney': { lat: -33.8688, lon: 151.2093, country: 'Australia' },
-            'Cairo': { lat: 30.0444, lon: 31.2357, country: 'Egypt' },
-            'Mumbai': { lat: 19.0760, lon: 72.8777, country: 'India' }
-        };
-
-        function showWeather(cityKey, cityName) {
-            console.log('Button clicked for: ' + cityName);
-            var city = cities[cityKey];
+        function toggleTeam() {
+            var teamNames = document.getElementById('teamNames');
+            var btn = document.getElementById('meetTeamBtn');
             
-            if (!city) {
-                alert('City data not found!');
+            if (teamNames.classList.contains('show')) {
+                teamNames.classList.remove('show');
+                btn.textContent = '👥 Meet the Team';
+            } else {
+                teamNames.classList.add('show');
+                btn.textContent = '✕ Hide Team';
+            }
+        }
+
+        function getMyLocation() {
+            if (!navigator.geolocation) {
+                alert('Geolocation not supported');
                 return;
             }
-            
-            document.getElementById('citySelection').style.display = 'none';
-            document.getElementById('loading').style.display = 'block';
-            document.getElementById('weatherInfo').style.display = 'none';
+            showLoading();
+            navigator.geolocation.getCurrentPosition(
+                function(pos) {
+                    getWeatherData(pos.coords.latitude, pos.coords.longitude, 'Your Location');
+                },
+                function() {
+                    hideLoading();
+                    alert('Unable to get location');
+                }
+            );
+        }
 
-            var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto';
-            console.log('Fetching from: ' + url);
+        function searchWeather() {
+            var city = document.getElementById('searchInput').value.trim();
+            if (!city) {
+                alert('Please enter a city name');
+                return;
+            }
+            showWeather(city);
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchWeather();
+        });
+
+        function showWeather(cityName) {
+            showLoading();
+            var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(cityName) + '&count=1';
             
             fetch(url)
-                .then(function(response) {
-                    console.log('Response status: ' + response.status);
-                    if (!response.ok) {
-                        throw new Error('Network error: ' + response.status);
-                    }
-                    return response.json();
-                })
+                .then(function(r) { return r.json(); })
                 .then(function(data) {
-                    console.log('Weather data received');
-                    displayWeather(data, cityName, city.country);
+                    if (data.results && data.results.length > 0) {
+                        var r = data.results[0];
+                        getWeatherData(r.latitude, r.longitude, r.name + ', ' + (r.country || ''));
+                    } else {
+                        hideLoading();
+                        alert('City not found');
+                    }
                 })
-                .catch(function(error) {
-                    console.error('Error: ' + error.message);
-                    alert('Error: ' + error.message + '\n\nMake sure you have an internet connection.');
-                    goBack();
+                .catch(function() {
+                    hideLoading();
+                    alert('Error finding city');
                 });
         }
 
-        function displayWeather(data, cityName, country) {
-            var current = data.current;
+        function getWeatherData(lat, lon, locName) {
+            var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + 
+                '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m';
             
-            document.getElementById('location').textContent = cityName + ', ' + country;
-            document.getElementById('temp').textContent = Math.round(current.temperature_2m) + '°C';
-            document.getElementById('feelsLike').textContent = Math.round(current.apparent_temperature) + '°C';
-            document.getElementById('humidity').textContent = current.relative_humidity_2m + '%';
-            document.getElementById('windSpeed').textContent = Math.round(current.wind_speed_10m) + ' km/h';
+            fetch(url)
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    displayWeather(data, locName);
+                })
+                .catch(function() {
+                    hideLoading();
+                    alert('Error getting weather');
+                });
+        }
+
+        function displayWeather(data, locName) {
+            var c = data.current;
             
-            var weatherInfo = getWeatherDescription(current.weather_code);
-            document.getElementById('description').textContent = weatherInfo.description;
-            document.getElementById('weatherIcon').textContent = weatherInfo.icon;
-            document.getElementById('conditions').textContent = weatherInfo.short;
+            document.getElementById('location').textContent = locName;
+            document.getElementById('temp').textContent = Math.round(c.temperature_2m) + '°C';
+            document.getElementById('feelsLike').textContent = Math.round(c.apparent_temperature) + '°C';
+            document.getElementById('humidity').textContent = c.relative_humidity_2m + '%';
+            document.getElementById('windSpeed').textContent = Math.round(c.wind_speed_10m) + ' km/h';
             
+            var w = getWeatherInfo(c.weather_code);
+            document.getElementById('description').textContent = w.desc;
+            document.getElementById('weatherIcon').textContent = w.icon;
+            document.getElementById('conditions').textContent = w.short;
+            
+            document.getElementById('citySelection').style.display = 'none';
             document.getElementById('loading').style.display = 'none';
             document.getElementById('weatherInfo').style.display = 'block';
         }
 
-        function getWeatherDescription(code) {
-            var weatherCodes = {
-                0: { description: 'Clear sky', icon: '☀', short: 'Clear' },
-                1: { description: 'Mainly clear', icon: '🌤', short: 'Mostly Clear' },
-                2: { description: 'Partly cloudy', icon: '⛅', short: 'Partly Cloudy' },
-                3: { description: 'Overcast', icon: '☁', short: 'Cloudy' },
-                45: { description: 'Foggy', icon: '🌫', short: 'Fog' },
-                48: { description: 'Depositing rime fog', icon: '🌫', short: 'Fog' },
-                51: { description: 'Light drizzle', icon: '🌦', short: 'Drizzle' },
-                53: { description: 'Moderate drizzle', icon: '🌦', short: 'Drizzle' },
-                55: { description: 'Dense drizzle', icon: '🌧', short: 'Drizzle' },
-                61: { description: 'Slight rain', icon: '🌧', short: 'Rain' },
-                63: { description: 'Moderate rain', icon: '🌧', short: 'Rain' },
-                65: { description: 'Heavy rain', icon: '🌧', short: 'Heavy Rain' },
-                71: { description: 'Slight snow', icon: '❄', short: 'Snow' },
-                73: { description: 'Moderate snow', icon: '❄', short: 'Snow' },
-                75: { description: 'Heavy snow', icon: '❄', short: 'Heavy Snow' },
-                77: { description: 'Snow grains', icon: '❄', short: 'Snow' },
-                80: { description: 'Slight rain showers', icon: '🌦', short: 'Showers' },
-                81: { description: 'Moderate rain showers', icon: '🌧', short: 'Showers' },
-                82: { description: 'Violent rain showers', icon: '⛈', short: 'Storms' },
-                85: { description: 'Slight snow showers', icon: '🌨', short: 'Snow' },
-                86: { description: 'Heavy snow showers', icon: '🌨', short: 'Heavy Snow' },
-                95: { description: 'Thunderstorm', icon: '⛈', short: 'Thunder' },
-                96: { description: 'Thunderstorm with hail', icon: '⛈', short: 'Thunder' },
-                99: { description: 'Thunderstorm with heavy hail', icon: '⛈', short: 'Thunder' }
+        function getWeatherInfo(code) {
+            var w = {
+                0: { desc: 'Clear sky', icon: '☀', short: 'Clear' },
+                1: { desc: 'Mainly clear', icon: '🌤', short: 'Clear' },
+                2: { desc: 'Partly cloudy', icon: '⛅', short: 'Cloudy' },
+                3: { desc: 'Overcast', icon: '☁', short: 'Cloudy' },
+                45: { desc: 'Foggy', icon: '🌫', short: 'Fog' },
+                61: { desc: 'Rain', icon: '🌧', short: 'Rain' },
+                63: { desc: 'Rain', icon: '🌧', short: 'Rain' },
+                65: { desc: 'Heavy rain', icon: '🌧', short: 'Rain' },
+                71: { desc: 'Snow', icon: '❄', short: 'Snow' },
+                95: { desc: 'Thunderstorm', icon: '⛈', short: 'Storm' }
             };
+            return w[code] || { desc: 'Unknown', icon: '🌤', short: 'Clear' };
+        }
 
-            return weatherCodes[code] || { description: 'Unknown', icon: '🌤', short: 'Unknown' };
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('weatherInfo').style.display = 'none';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
         }
 
         function goBack() {
             document.getElementById('citySelection').style.display = 'block';
             document.getElementById('weatherInfo').style.display = 'none';
-            document.getElementById('loading').style.display = 'none';
         }
-
-        // Set up all button clicks when page loads
-        window.onload = function() {
-            console.log('Page loaded - Setting up buttons');
-            
-            document.getElementById('btnLagos').onclick = function() { showWeather('Lagos', 'Lagos'); };
-            document.getElementById('btnAbuja').onclick = function() { showWeather('Abuja', 'Abuja'); };
-            document.getElementById('btnLondon').onclick = function() { showWeather('London', 'London'); };
-            document.getElementById('btnNewYork').onclick = function() { showWeather('NewYork', 'New York'); };
-            document.getElementById('btnTokyo').onclick = function() { showWeather('Tokyo', 'Tokyo'); };
-            document.getElementById('btnParis').onclick = function() { showWeather('Paris', 'Paris'); };
-            document.getElementById('btnDubai').onclick = function() { showWeather('Dubai', 'Dubai'); };
-            document.getElementById('btnSydney').onclick = function() { showWeather('Sydney', 'Sydney'); };
-            document.getElementById('btnCairo').onclick = function() { showWeather('Cairo', 'Cairo'); };
-            document.getElementById('btnMumbai').onclick = function() { showWeather('Mumbai', 'Mumbai'); };
-            document.getElementById('backBtn').onclick = goBack;
-            
-            console.log('All buttons set up successfully!');
-        };
     </script>
 </body>
 </html>
